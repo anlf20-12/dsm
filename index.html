@@ -5,7 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>군산 DSM</title>
 <meta name="theme-color" content="#2E3E50">
-<link rel="icon" href="logo-d.png">
+<link rel="icon" href="icons/favicon-64.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="군산 DSM">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -2664,5 +2668,6 @@ function amsongView(m){
   const sid = DB.get("session",""); const u = sid && userById(sid); if (u && u.role !== "거절"){ me = u; } render(); if (me){ afterLogin(); setTimeout(checkAlarms, 800); }
 })();
 </script>
+<script>if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});</script>
 </body>
 </html>
