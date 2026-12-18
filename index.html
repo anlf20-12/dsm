@@ -2902,6 +2902,26 @@ function bookGrid(groups, cur, onPick, onLong){
   return w;
 }
 
+/* ---------- 갤러리: T 구글 드라이브 'DSM 갤러리' 폴더 ---------- */
+const GD_URL = "https://script.google.com/macros/s/AKfycbxT2WyFtZss9bIowY06QL_uUD66CusA2mxuOwONakSaAcdoGh-gwIBBISqeBfihX-Ox/exec";
+const GD_KEY = "dsm-gunsan-gallery-7Q2";
+const gdOn = () => /^https:\/\/script\.google\.com\//.test(GD_URL);
+async function gdPost(o){
+  const r = await fetch(GD_URL, { method:"POST", headers:{ "Content-Type":"text/plain;charset=utf-8" }, body:JSON.stringify(Object.assign({ key:GD_KEY }, o)) });
+  return r.json();
+}
+async function gdUpload(blob, album){
+  const data = await new Promise(r => { const f = new FileReader(); f.onload = () => r(String(f.result).split(",")[1]); f.readAsDataURL(blob); });
+  const j = await gdPost({ a:"up", data, type:blob.type || "image/jpeg", name:`dsm_${Date.now()}.jpg`, album });
+  if (!j || !j.ok) throw new Error((j && j.err) || "up");
+  return "gd:" + j.id;
+}
+(function(){
+  const u = BLOB.url, d = BLOB.del;
+  BLOB.url = async id => String(id).startsWith("gd:") ? `https://drive.google.com/thumbnail?id=${String(id).slice(3)}&sz=w1600` : u(id);
+  BLOB.del = async id => { if (String(id).startsWith("gd:")){ gdPost({ a:"del", id:String(id).slice(3) }).catch(() => {}); return; } return d(id); };
+})();
+
 /* ---------- 갤러리: 넘기기 · 댓글 ---------- */
 const cmAll = () => DB.get("comments", {});
 function cmList(pid){ return cmAll()[pid] || []; }
@@ -2925,7 +2945,15 @@ function galleryView(m){
     inp.onchange = async () => {
       toast("사진을 올리는 중…");
       a.by = a.by || {};
-      for (const file of inp.files){ const id = "ph_" + uid(); await BLOB.put(id, await shrinkImage(file)); a.photos.push(id); a.by[id] = me.id; }
+      let fail = 0;
+      for (const file of inp.files){
+        const small = await shrinkImage(file);
+        let id;
+        if (gdOn()){ try{ id = await gdUpload(small, a.title); }catch(e){ fail++; continue; } }
+        else { id = "ph_" + uid(); await BLOB.put(id, small); }
+        a.photos.push(id); a.by[id] = me.id;
+      }
+      if (fail) toast(`${fail}장은 올리지 못했어요. 인터넷을 확인해 주세요`);
       DB.set("albums", albums); go("gallery", a.id); toast("올렸어요");
     };
     btns.append(up);
