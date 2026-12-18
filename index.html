@@ -1056,8 +1056,11 @@ const bdText = b => { if (!b) return ""; const [m, d] = b.split("-").map(Number)
 const roleName = r => r === "관리자" ? "간사" : r;
 const phoneDigits = s => String(s || "").replace(/\D/g, "");
 const phoneFmt = s => { const d = phoneDigits(s); return d.length === 11 ? `${d.slice(0,3)}-${d.slice(3,7)}-${d.slice(7)}` : d.length === 10 ? `${d.slice(0,3)}-${d.slice(3,6)}-${d.slice(6)}` : (s || ""); };
+const fbPw = pin => `dsm#${pin}`;
+const pinOk = v => /^\d{4}$/.test(v || "");
+function pinField(label, name){ const f = field(label, name, "", "password"); const i = f.querySelector("input"); i.inputMode = "numeric"; i.maxLength = 4; i.pattern = "[0-9]*"; i.autocomplete = "off"; i.placeholder = "숫자 4자리"; i.addEventListener("input", () => { i.value = i.value.replace(/\D/g, "").slice(0, 4); }); return f; }
 const fbEmail = phone => `p${phoneDigits(phone)}@dsm-gunsan.app`;
-const fbErr = e => ({ "auth/invalid-credential":"전화번호나 비밀번호가 맞지 않아요", "auth/wrong-password":"비밀번호가 맞지 않아요", "auth/user-not-found":"그 전화번호로 가입한 사람이 없어요", "auth/email-already-in-use":"이미 가입한 전화번호예요. ‘들어가기’로 로그인해 주세요.", "auth/weak-password":"비밀번호는 6자 이상으로 정해 주세요", "auth/too-many-requests":"잠시 뒤에 다시 해 주세요", "auth/network-request-failed":"인터넷 연결을 확인해 주세요" })[e && e.code] || "잠시 문제가 생겼어요. 다시 해 주세요.";
+const fbErr = e => ({ "auth/invalid-credential":"전화번호나 비밀번호가 맞지 않아요", "auth/wrong-password":"비밀번호가 맞지 않아요", "auth/user-not-found":"그 전화번호로 가입한 사람이 없어요", "auth/email-already-in-use":"이미 가입한 전화번호예요. ‘들어가기’로 로그인해 주세요.", "auth/weak-password":"비밀번호는 숫자 4자리로 정해 주세요", "auth/too-many-requests":"잠시 뒤에 다시 해 주세요", "auth/network-request-failed":"인터넷 연결을 확인해 주세요" })[e && e.code] || "잠시 문제가 생겼어요. 다시 해 주세요.";
 
 
 /* ---------- 알림 ---------- */
@@ -1132,15 +1135,16 @@ function authView(mode = "login"){
   const busy = (b, on) => { b.disabled = on; b.style.opacity = on ? .6 : 1; };
   if (mode === "login"){
     const pf = field("전화번호","phone","","tel"); pf.querySelector("input").placeholder = "010-0000-0000";
-    c.append(pf, field("비밀번호","pw","","password"), err);
+    c.append(pf, pinField("비밀번호","pw"), err);
     const b = el("button","btn block","들어가기"); b.type = "submit"; c.append(b);
     const s = el("button","switch","처음이에요 · 가입하기"); s.type = "button"; s.onclick = () => swap("join"); c.append(s);
     c.onsubmit = e => {
       e.preventDefault(); const v = formVals(c); err.textContent = "";
       if (FB.on){
         if (phoneDigits(v.phone).length < 10){ err.textContent = "전화번호를 적어 주세요"; return; }
+        if (!pinOk(v.pw)){ err.textContent = "비밀번호 숫자 4자리를 적어 주세요"; return; }
         busy(b, true);
-        FB.auth.signInWithEmailAndPassword(fbEmail(v.phone), v.pw).catch(x => { err.textContent = fbErr(x); busy(b, false); });
+        FB.auth.signInWithEmailAndPassword(fbEmail(v.phone), fbPw(v.pw)).catch(x => { err.textContent = fbErr(x); busy(b, false); });
         return;
       }
       const u = users().find(x => (phoneDigits(x.phone) && phoneDigits(x.phone) === phoneDigits(v.phone)) || x.name === v.phone.trim());
@@ -1154,7 +1158,7 @@ function authView(mode = "login"){
     c.append(nf);
     const bf = el("label","field"); bf.append(el("span", null, "생일"), birthSelects("")); c.append(bf);
     const pf = field("전화번호","phone","","tel"); pf.querySelector("input").placeholder = "010-0000-0000"; c.append(pf);
-    c.append(field("비밀번호 (6자 이상)","pw","","password"), field("비밀번호 한 번 더","pw2","","password"), err);
+    c.append(pinField("비밀번호 (숫자 4자리)","pw"), pinField("비밀번호 한 번 더","pw2"), err);
     const b = el("button","btn block","가입하기"); b.type = "submit"; c.append(b);
     const s = el("button","switch","이미 가입했어요 · 들어가기"); s.type = "button"; s.onclick = () => swap("login"); c.append(s);
     c.onsubmit = e => {
@@ -1162,7 +1166,7 @@ function authView(mode = "login"){
       if (!/^[가-힣]{2,5}$/.test(v.name)){ err.textContent = "이름은 한글 실명으로 적어 주세요"; return; }
       if (!birth){ err.textContent = "생일을 골라 주세요"; return; }
       if (!/^01\d{8,9}$/.test(phoneDigits(v.phone))){ err.textContent = "전화번호를 바르게 적어 주세요"; return; }
-      if (v.pw.length < 6){ err.textContent = "비밀번호는 6자 이상으로 정해 주세요"; return; }
+      if (!pinOk(v.pw)){ err.textContent = "비밀번호는 숫자 4자리로 정해 주세요"; return; }
       if (v.pw !== v.pw2){ err.textContent = "비밀번호가 서로 달라요"; return; }
       if (!FB.on && users().some(x => phoneDigits(x.phone) === phoneDigits(v.phone))){ err.textContent = "이미 가입한 전화번호예요"; return; }
       const ok = el("p", null, `<b style="font-size:20px">${esc(v.name)}</b><br>${esc(phoneFmt(v.phone))}<br><span class="muted">실명이 맞나요? 가입한 뒤에는 이름을 직접 바꿀 수 없어요.</span>`);
@@ -1173,7 +1177,7 @@ function authView(mode = "login"){
       if (FB.on){
         busy(b, true);
         FB.joining = base;
-        FB.auth.createUserWithEmailAndPassword(fbEmail(v.phone), v.pw).catch(x => { FB.joining = null; err.textContent = fbErr(x); busy(b, false); });
+        FB.auth.createUserWithEmailAndPassword(fbEmail(v.phone), fbPw(v.pw)).catch(x => { FB.joining = null; err.textContent = fbErr(x); busy(b, false); });
         return;
       }
       const first = !users().some(x => x.pw);
