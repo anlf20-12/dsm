@@ -723,6 +723,133 @@ body{word-break:keep-all;overflow-wrap:break-word}
 .modal .num-g button.p2{background:#3E8E41;color:#fff;border-color:#3E8E41}
 .app main.am-main{padding:0}
 .am-frame{display:block;width:100%;border:0;height:calc(100dvh - var(--top-h) - var(--tab-h) - env(safe-area-inset-bottom))}
+
+/* 달력 연·월 고르기 */
+.cal-title .cal-ym{border:0;background:none;padding:2px 4px;font-family:"Noto Serif KR",serif;font-size:19px;font-weight:700;color:var(--accent);cursor:pointer}
+.mp-y{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:12px}
+.mp-y b{font-size:18px;color:var(--accent);min-width:80px;text-align:center}
+.mp-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.mp-g button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:12px 0;font-size:15px}
+.mp-g button.now{border-color:var(--accent);color:var(--accent);font-weight:700}
+.mp-g button.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.mcal{touch-action:pan-y}
+
+/* 갤러리 */
+.photos button{position:relative}
+.cm-badge{position:absolute;right:6px;bottom:6px;background:rgba(20,24,30,.72);color:#fff;font-size:11px;padding:2px 7px;border-radius:10px}
+.lightbox.lb2{display:flex;flex-direction:column;padding:0;place-items:initial;background:#0B0D11}
+.lb-top{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;padding-top:calc(12px + env(safe-area-inset-top));color:#fff}
+.lb-top .lb-n{font-size:14px;opacity:.9}
+.lightbox.lb2 .x{position:static}
+.lb-stage{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;padding:0 8px;touch-action:pan-y}
+.lightbox.lb2 .lb-stage img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px}
+.lb-arr{position:absolute;top:50%;transform:translateY(-50%);border:0;background:rgba(255,255,255,.12);color:#fff;width:40px;height:40px;border-radius:50%;display:grid;place-items:center}
+.lb-arr.l{left:8px}.lb-arr.r{right:8px}
+.lb-cm{background:var(--card);color:var(--ink);border-radius:16px 16px 0 0;max-height:40vh;display:flex;flex-direction:column;padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+.cm-list{overflow-y:auto;flex:1;min-height:0}
+.cm-empty{color:var(--muted);font-size:13px;padding:6px 0 10px}
+.cm-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.5}
+.cm-row b{font-size:13px;color:var(--accent)}
+.cm-row span{flex:1 1 60%;min-width:0;word-break:break-word}
+.cm-row small{color:var(--muted);font-size:11px}
+.cm-del{border:0;background:none;color:var(--muted);font-size:11px;padding:0}
+.cm-in{display:flex;gap:8px;padding-top:8px}
+.cm-in input{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--bg);color:var(--ink);font-size:15px}
+
+/* 주보 · 종이 주보 4쪽 */
+.bp-pages{display:flex;overflow-x:auto;overflow-y:hidden;transition:height .2s;scroll-snap-type:x mandatory;align-items:flex-start;scrollbar-width:none;margin:0 -2px}
+.bp-pages::-webkit-scrollbar{display:none}
+.bp{flex:0 0 100%;box-sizing:border-box;scroll-snap-align:start;background:#FAF7F0;color:#2E3E50;border:1px solid #ECE4D3;border-radius:14px;padding:22px 20px 26px;min-height:62vh;margin:0 2px;max-width:calc(100% - 4px)}
+.bp *{color:inherit}
+.bp-c-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.bp-logo{width:112px;height:auto;display:block}
+.bp-date{text-align:right}
+.bp-date b{display:block;font-size:34px;line-height:1.1;letter-spacing:-.5px;color:#2E3E50}
+.bp-date small{font-size:11.5px;letter-spacing:1.5px;color:#6B6F7A}
+.bp-stars{margin:40px 0 10px;display:flex;align-items:center;gap:10px}
+.bp-akm{font-size:12px;font-weight:700;letter-spacing:3px;color:#3D7CC1 !important}
+.bp-title{font-size:32px;line-height:1.3;font-weight:800;margin:10px 0 30px;letter-spacing:1px;word-break:keep-all}
+.bp-ref{font-size:15px;color:#6B6F7A !important;margin-bottom:56px}
+.bp-quote{border-top:2px solid #2E3E50;padding:18px 4px 0;position:relative}
+.bp-quote .bp-qm{position:absolute;left:4px;top:10px;font-size:34px;font-weight:800;color:#B07A3C !important;font-family:Georgia,serif;line-height:1}
+.bp-quote p{margin:0 0 8px 34px;font-size:15px;line-height:1.8;word-break:keep-all}
+.bp-quote small{display:block;text-align:right;font-size:12px;letter-spacing:1px;color:#6B6F7A !important}
+.bp-photo{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border-radius:2px;background:#E9E2D2}
+.bp-cap{font-size:12.5px;color:#6B6F7A !important;margin:8px 0 18px;display:flex;gap:6px;align-items:center}
+.bp-h3{font-size:17px;font-weight:800;padding-bottom:8px;border-bottom:2.5px solid #2E3E50;margin:16px 0 10px}
+.bp-kv div{margin-bottom:10px;font-size:15px;line-height:1.5}
+.bp-kv span{display:block;font-size:14px;font-weight:700;color:#8A6230 !important}
+.bp-h2{font-size:24px;font-weight:800;display:flex;align-items:center;gap:10px;margin:0 0 14px;padding-bottom:12px;border-bottom:1px solid #E6DFCF}
+.bp-part{padding:14px 0;border-bottom:1px solid #E6DFCF}
+.bp-part:last-child{border-bottom:0}
+.bp-ph{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.bp-ph b{font-size:19px;font-weight:800}
+.bp-pill{background:#3D7CC1;color:#fff !important;font-size:12px;font-weight:700;padding:3px 12px;border-radius:12px}
+.bp-sermon b{font-size:17px;font-weight:800}
+.bp-sermon small,.bp-muted{color:#6B6F7A !important;font-size:13.5px}
+.bp-q{font-size:14.5px;font-weight:700;line-height:1.75;margin:10px 0 0;word-break:keep-all}
+.bp-ad{padding:10px 0;border-bottom:1px solid #E6DFCF;font-size:14.5px;line-height:1.7}
+.bp-ad b{display:block;font-weight:800}
+.bp-give{border:2px solid #2E3E50;border-radius:16px;padding:16px 16px 18px;margin-top:18px;background:#fff}
+.bp-give h3{margin:0 0 4px;font-size:19px;font-weight:800}
+.bp-give p{margin:0 0 12px;font-size:12.5px;color:#6B6F7A !important}
+.bp-g-lab{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:12px;font-weight:700;color:#8A6230 !important;letter-spacing:1px;margin-bottom:6px}
+.bp-g-lab span{color:#8A6230 !important}
+.bp-g-row{padding:8px 0;border-top:1px dashed #E6DFCF}
+.bp-g-row>b{font-size:14.5px;font-weight:800}
+.bp-g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:14px;line-height:1.6;margin-top:2px}
+.bp-g2 i{color:#B5B0A5 !important;font-style:normal}
+.bp-g2 .me{background:#FBE38E;color:#2E3E50 !important;padding:0 4px;border-radius:4px;font-weight:700}
+.bp-dots{display:flex;justify-content:center;gap:6px;margin:0 0 10px;flex-wrap:wrap}
+.bp-dots button{border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:14px;padding:4px 10px;font-size:12px;display:flex;align-items:center;gap:5px}
+.bp-dots button i{width:6px;height:6px;border-radius:50%;background:var(--line)}
+.bp-dots button.on{border-color:var(--accent);color:var(--accent);font-weight:700}
+.bp-dots button.on i{background:var(--accent)}
+.bf-cover{border:1px dashed var(--line);border-radius:12px;padding:8px;margin-bottom:8px;display:flex;gap:10px;align-items:center}
+.bf-cover img{width:96px;height:60px;object-fit:cover;border-radius:6px;background:var(--line);display:none}
+.bf-cover.has img{display:block}
+.bf-cbtns{display:flex;gap:6px;flex-wrap:wrap}
+.bf-off{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+.bf-o{border:1px solid var(--line);border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:6px}
+.bf-o-top{display:flex;gap:6px;align-items:center}
+.bf-o input{flex:1;min-width:0;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--bg);color:var(--ink);font-size:15px}
+.bf-o input[data-k]{font-weight:700}
+
+/* 소식지 · 월별 */
+.nw-big .nw-ph{display:block;overflow:hidden}
+.nw-big .nw-ph img{height:170px;width:100%;object-fit:cover}
+.nl-top{text-align:center;margin:4px 0 14px}
+.nl-top small{color:var(--gold);font-size:12px;letter-spacing:1px}
+.nl-top h1{font-family:"Noto Serif KR",serif;font-size:22px;color:var(--accent);margin:2px 0 0}
+.nl-art{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.nl-big{width:100%;display:block;border-radius:4px;aspect-ratio:3/2;object-fit:cover;background:var(--line)}
+.nl-two{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.nl-two.one{grid-template-columns:1fr}
+.nl-two img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;border-radius:4px;background:var(--line)}
+.nl-h{text-align:center;font-weight:400;font-size:28px;color:#3D7CC1;margin:24px 0 14px;letter-spacing:2px}
+.nl-p{font-size:16px;line-height:1.95;margin:0 0 10px;word-break:keep-all}
+.nl-pray{font-weight:700;color:var(--accent)}
+.nl-foot{text-align:center;color:var(--muted);font-size:12px;margin-top:20px}
+.nl-ph-list{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.nl-ph-row{display:flex;gap:8px;align-items:stretch;border:1px solid var(--line);border-radius:12px;padding:6px}
+.nl-ph-l{position:relative;flex:none}
+.nl-ph-l img{width:78px;height:78px;object-fit:cover;border-radius:8px;display:block;background:var(--line)}
+.nl-no{position:absolute;left:4px;top:4px;background:rgba(20,24,30,.7);color:#fff;font-size:10.5px;padding:1px 6px;border-radius:8px}
+.nl-ph-row textarea{flex:1;min-width:0;border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:14px;background:var(--bg);color:var(--ink);resize:none;font-family:inherit}
+.nl-ph-tools{display:flex;flex-direction:column;gap:2px}
+.nl-ph-tools .icon-btn{width:28px;height:24px;font-size:14px}
+.nl-ph-tools .icon-btn:disabled{opacity:.25}
+.nl-form .btn.block{margin:6px 0 12px}
+.nl-prev .nl-art{border:0;padding:0}
+
+/* 큐티 */
+.qt-tools{flex-wrap:wrap}
+.qt-trs{margin-right:auto}
+.qt-tip2{font-size:12px;margin:-4px 2px 8px}
+.qt-sh{font-size:13px;font-weight:700;color:var(--gold);margin:10px 0 2px}
+.qt-year{display:flex;align-items:center;justify-content:center;gap:12px;margin:8px 0 12px}
+.qt-year b{color:var(--accent);font-size:16px}
+
 /*EXTRA_CSS*/
 </style>
 </head>
@@ -766,7 +893,7 @@ const FB_CONFIG = location.hostname.endsWith("github.io") ? {
   messagingSenderId: "573791647133",
   appId: "1:573791647133:web:6a720cca4495bf1582eb74"
 } : null;
-const SHARED_KEYS = ["users","notis","bulletins","events","news","tt","prays","albums","files","att"];
+const SHARED_KEYS = ["users","notis","bulletins","events","news","tt","prays","albums","files","att","comments"];
 const FB = { on:false, ready:false, dirty:false, joining:null };
 (function(){
   const rawSet = DB.set;
@@ -1231,7 +1358,7 @@ const VIEWS = {
   gallery:{ tab:"home", title:"갤러리" }, files:{ tab:"home", title:"파일게시판" }, att:{ tab:"home", title:"출석" },
   sched:{ tab:"sched", title:"일정" }, timetable:{ tab:"timetable", title:"시간표" }, news:{ tab:"news", title:"소식지" }
 };
-const MENU = [ ["qt","sun","큐티","#E0A23C"], ["dt","train","제자훈련","#2E3E50"], ["amsong","mark","암송","#3D7CC1"], ["bulletin","sheet","주보","#B07A3C"], ["prayer","heart","기도제목","#D9708A"], ["people","people","지체","#5B9A5E"], ["gallery","image","갤러리","#7A88C9"], ["files","folder","파일","#5AA6A0"], ["att","check","출석","#8A6FB0"] ];
+const MENU = [ ["qt","sun","큐티","#E0A23C"], ["dt","train","제자훈련","#2E3E50"], ["amsong","mark","암송","#3D7CC1"], ["bulletin","sheet","주보","#B07A3C"], ["prayer","heart","기도제목","#D9708A"], ["people","people","지체","#5B9A5E"], ["gallery","image","갤러리","#7A88C9"], ["files","folder","파일","#5AA6A0"] ];
 let view = "home", param = null;
 function go(v, p = null){ if (bibleCleanup) bibleCleanup(); view = v; param = p; render(); scrollTo(0,0); }
 let bibleCleanup = null;
@@ -1422,7 +1549,7 @@ function bibleListView(m){
   const tabs = el("div","ot-nt");
   [["ot","구약"],["nt","신약"]].forEach(([k, t]) => { const b = el("button", bibTab === k ? "on" : "", t); b.onclick = () => { bibTab = k; go("bible"); }; tabs.append(b); });
   m.append(tabs);
-  m.append(bookGrid(BGROUPS[bibTab], pos ? pos.b : -1, b => pickChapter(b)));
+  m.append(bookGrid(BGROUPS[bibTab], pos ? pos.b : -1, b => pickChapter(b), b => bookMenu(b)));
 }
 
 /* ---------- 검색 (띄어쓰기 상관없이) ---------- */
@@ -1795,7 +1922,7 @@ function schedView(m){
   pv.setAttribute("aria-label","지난달"); nx.setAttribute("aria-label","다음 달");
   const shift = d => { const dt = new Date(Y, M - 1 + d, 1); scMonth = `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,"0")}`; go("sched"); };
   pv.onclick = () => shift(-1); nx.onclick = () => shift(1);
-  const tl = el("div","cal-title"); tl.append(pv, el("b", null, `${Y}년 ${M}월`), nx);
+  const tl = el("div","cal-title"); const ym = el("button","cal-ym", `${Y}년 ${M}월`); ym.onclick = () => monthPicker(Y, M); tl.append(pv, ym, nx);
   const rt = el("div","cal-acts");
   const tb = el("button","cal-today","오늘"); tb.onclick = () => { scMonth = today().slice(0,7); scSel = today(); go("sched"); }; rt.append(tb);
   if (canPost()){ const ab = el("button","icon-btn", icon("plus")); ab.setAttribute("aria-label","일정 올리기"); ab.onclick = () => eventForm(null, scSel); rt.append(ab); }
@@ -1833,6 +1960,7 @@ function schedView(m){
     bars.forEach(x => wk.append(x)); mores.forEach(x => wk.append(x));
     cal.append(wk);
   }
+  swipeX(cal, () => shift(1), () => shift(-1));
   m.append(cal);
   m.append(el("div","cal-lg", `<span><i style="background:${EVC.dsm}"></i>DSM</span><span><i style="background:${EVC.etc}"></i>기타</span><span><i style="background:${EVC.bd}"></i>생일</span>`));
   // 고른 날
@@ -2662,8 +2790,741 @@ function amsongView(m){
   m.append(f);
 }
 
+
+/* ====================================================================
+   2026-12-18 추가 기능 — 뒤로 가기 · 달력 · 성경 꾹 · 주보 4쪽 · 소식지 · 큐티 1년 · 갤러리
+   ==================================================================== */
+
+/* ---------- 뒤로 가기 (휴대폰 뒤로 버튼) ---------- */
+let navBackAt = 0;
+function go(v, p = null){
+  if (bibleCleanup) bibleCleanup();
+  const same = v === view && (v === "bread" || JSON.stringify(p) === JSON.stringify(param));
+  view = v; param = p;
+  try{ const st = { dsm:1, v, p }; same ? history.replaceState(st, "") : history.pushState(st, ""); }catch(e){}
+  render(); scrollTo(0,0);
+}
+function navOverlayClose(){
+  const sel = [".lightbox",".modal-bg",".rd-sheet",".rd-pop",".tt-sheet"];
+  for (const s of sel){ const all = document.querySelectorAll(s); if (all.length){ all[all.length-1].remove(); return true; } }
+  return false;
+}
+function navInit(){
+  try{
+    history.replaceState({ dsm:1, root:1 }, "");
+    history.pushState({ dsm:1, v:"home", p:null }, "");
+  }catch(e){}
+  window.addEventListener("popstate", e => {
+    const st = e.state || {};
+    if (navOverlayClose()){ try{ history.pushState({ dsm:1, v:view, p:param }, ""); }catch(x){} return; }
+    if (!me){ try{ history.pushState({ dsm:1, v:"home", p:null }, ""); }catch(x){} return; }
+    if (st.root){
+      if (view !== "home"){ view = "home"; param = null; try{ history.pushState({ dsm:1, v:"home", p:null }, ""); }catch(x){} render(); scrollTo(0,0); return; }
+      if (Date.now() - navBackAt < 2000){ history.back(); return; }
+      navBackAt = Date.now(); toast("한 번 더 누르면 닫혀요");
+      try{ history.pushState({ dsm:1, v:"home", p:null }, ""); }catch(x){}
+      return;
+    }
+    if (st.v){
+      if (bibleCleanup) bibleCleanup();
+      view = st.v; param = st.p == null ? null : st.p;
+      if (isPending() && view !== "bulletin"){ view = "bulletin"; param = null; }
+      render(); scrollTo(0,0);
+    }
+  });
+}
+
+/* ---------- 달력: 연도 · 달 고르기 ---------- */
+function monthPicker(Y, M){
+  let y = Y;
+  const box = el("div","mp");
+  const draw = () => {
+    box.innerHTML = "";
+    const hd = el("div","mp-y");
+    const a = el("button","icon-btn", icon("back")), z = el("button","icon-btn", icon("next"));
+    a.setAttribute("aria-label","지난해"); z.setAttribute("aria-label","다음 해");
+    a.onclick = () => { y--; draw(); }; z.onclick = () => { y++; draw(); };
+    hd.append(a, el("b", null, `${y}년`), z); box.append(hd);
+    const g = el("div","mp-g");
+    for (let i = 1; i <= 12; i++){
+      const cur = y === Y && i === M, now = `${y}-${String(i).padStart(2,"0")}` === today().slice(0,7);
+      const b = el("button", (cur ? "on" : "") + (now ? " now" : ""), `${i}월`);
+      b.onclick = () => { close(); scMonth = `${y}-${String(i).padStart(2,"0")}`; go("sched"); };
+      g.append(b);
+    }
+    box.append(g);
+  };
+  draw();
+  const close = modal("연도와 달 고르기", box, [{ label:"오늘로", cls:"ghost", fn:() => { scMonth = today().slice(0,7); scSel = today(); go("sched"); } }, { label:"닫기", cls:"ghost" }]);
+}
+function swipeX(elm, onLeft, onRight){
+  let sx = 0, sy = 0, on = false;
+  elm.addEventListener("touchstart", e => { const t = e.touches[0]; sx = t.clientX; sy = t.clientY; on = true; }, { passive:true });
+  elm.addEventListener("touchend", e => {
+    if (!on) return; on = false;
+    const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4){ dx < 0 ? onLeft() : onRight(); }
+  }, { passive:true });
+}
+
+/* ---------- 성경: 책 꾹 누르기 ---------- */
+function longPress(elm, fn){
+  let t = null, fired = false, sx = 0, sy = 0;
+  elm.addEventListener("pointerdown", e => { fired = false; sx = e.clientX; sy = e.clientY; t = setTimeout(() => { fired = true; fn(); }, 550); });
+  const cancel = () => { clearTimeout(t); t = null; };
+  elm.addEventListener("pointerup", cancel); elm.addEventListener("pointerleave", cancel); elm.addEventListener("pointercancel", cancel);
+  elm.addEventListener("pointermove", e => { if (Math.abs(e.clientX - sx) > 10 || Math.abs(e.clientY - sy) > 10) cancel(); });
+  elm.addEventListener("contextmenu", e => e.preventDefault());
+  elm.addEventListener("click", e => { if (fired){ e.stopImmediatePropagation(); e.preventDefault(); fired = false; } }, true);
+}
+function bookMenu(b){
+  const n = (readMap()[b] || []).length, u = unitOf(b);
+  const box = el("div"); box.append(el("p","muted", `${BCH[b]}${u} 중 ${n}${u} 읽음`));
+  const setAll = on => { const m = readMap(); if (on) m[b] = Array.from({ length:BCH[b] }, (_, i) => i); else delete m[b]; DB.set(`bread.${me.id}`, m); go("bible"); };
+  modal(BNAME[b], box, [
+    { label:"모두 지우기", cls:"ghost", fn:() => { setTimeout(() => confirmBox(`${BNAME[b]}의 읽음 표시를 모두 지울까요?`, () => setAll(false), "지우기"), 0); } },
+    { label:"모두 읽음 표시", fn:() => { setAll(true); toast(`${BNAME[b]}를 모두 읽음으로 표시했어요`); } }
+  ]);
+}
+function bookGrid(groups, cur, onPick, onLong){
+  const w = el("div");
+  groups.forEach(([t, a, z]) => {
+    w.append(el("div","grp-t", esc(t)));
+    const g = el("div","bk-g");
+    for (let b = a; b < z; b++){
+      const x = el("button", [bookShade(b), b === cur ? "cur" : ""].join(" ").trim(), esc(BABBR[b])); x.title = BNAME[b];
+      x.onclick = () => onPick(b);
+      if (onLong) longPress(x, () => onLong(b));
+      g.append(x);
+    }
+    w.append(g);
+  });
+  return w;
+}
+
+/* ---------- 갤러리: 넘기기 · 댓글 ---------- */
+const cmAll = () => DB.get("comments", {});
+function cmList(pid){ return cmAll()[pid] || []; }
+function galleryPhotoGrid(a){
+  const g = el("div","photos");
+  a.photos.forEach((id, i) => {
+    const b = el("button"), im = el("img"); im.alt = ""; setImg(im, id); b.append(im);
+    const n = cmList(id).length; if (n) b.append(el("span","cm-badge", `💬 ${n}`));
+    b.onclick = () => lightbox(a.photos, i, a); g.append(b);
+  });
+  return g;
+}
+function galleryView(m){
+  const albums = DB.get("albums", []).sort((a,b) => b.date.localeCompare(a.date));
+  if (param){
+    const a = albums.find(x => x.id === param);
+    if (!a){ m.append(el("div","empty","없는 앨범이에요")); return; }
+    const ph = el("div","ph", `<div><p>${fmtDate(a.date)} · 사진 ${a.photos.length}장</p><h1>${esc(a.title)}</h1></div>`);
+    const btns = el("div"); btns.style.cssText = "display:flex;gap:8px";
+    const up = el("label","btn","＋ 사진 추가"); const inp = el("input"); inp.type = "file"; inp.accept = "image/*"; inp.multiple = true; inp.hidden = true; up.append(inp);
+    inp.onchange = async () => {
+      toast("사진을 올리는 중…");
+      a.by = a.by || {};
+      for (const file of inp.files){ const id = "ph_" + uid(); await BLOB.put(id, await shrinkImage(file)); a.photos.push(id); a.by[id] = me.id; }
+      DB.set("albums", albums); go("gallery", a.id); toast("올렸어요");
+    };
+    btns.append(up);
+    if (canManage()){ const d = el("button","btn danger sm","앨범 삭제"); d.onclick = () => confirmBox("앨범과 사진을 모두 삭제할까요?", () => { a.photos.forEach(BLOB.del); DB.set("albums", albums.filter(x => x.id !== a.id)); go("gallery"); }); btns.append(d); }
+    ph.append(btns); m.append(ph);
+    m.append(a.photos.length ? galleryPhotoGrid(a) : el("div","empty","‘사진 추가’로 올려 주세요"));
+    return;
+  }
+  const ph = el("div","ph", `<div><h1>갤러리</h1><p>함께한 순간들</p></div>`);
+  const add = el("button","btn","＋ 새 앨범"); add.onclick = () => {
+    const f = el("div"); f.append(field("앨범 이름 (예: 가을 수련회)","title"), field("날짜","date",today(),"date"));
+    modal("새 앨범", f, [{ label:"취소", cls:"ghost" }, { label:"만들기", fn:() => { const v = formVals(f); if (!v.title){ toast("이름을 적어 주세요"); return false; } const id = uid(); const l = DB.get("albums", []); l.push({ id, title:v.title, date:v.date || today(), photos:[], author:me.id, by:{} }); DB.set("albums", l); go("gallery", id); } }]);
+  };
+  ph.append(add); m.append(ph);
+  const g = el("div","albums");
+  albums.forEach(a => {
+    const b = el("button","album"), cov = el("div","cover", a.photos.length ? "" : "🖼");
+    if (a.photos.length){ const im = el("img"); im.alt = ""; setImg(im, a.photos[0]); cov.append(im); }
+    b.append(cov, el("div","t", `<b>${esc(a.title)}</b><small>${fmtDate(a.date)} · ${a.photos.length}장</small>`));
+    b.onclick = () => go("gallery", a.id); g.append(b);
+  });
+  m.append(albums.length ? g : el("div","empty","첫 앨범을 만들어 보세요"));
+}
+function lightbox(list, i = 0, album = null){
+  if (typeof list === "string") list = [list];
+  document.querySelectorAll(".lightbox").forEach(x => x.remove());
+  const lb = el("div","lightbox lb2");
+  const top = el("div","lb-top"), cnt = el("span","lb-n"), x = el("button","x","✕"); x.setAttribute("aria-label","닫기");
+  top.append(cnt, x);
+  const stage = el("div","lb-stage"), im = el("img"); im.alt = ""; stage.append(im);
+  const prev = el("button","lb-arr l", icon("back", 26)), next = el("button","lb-arr r", icon("next", 26));
+  prev.setAttribute("aria-label","앞 사진"); next.setAttribute("aria-label","다음 사진");
+  stage.append(prev, next);
+  const cm = el("div","lb-cm");
+  lb.append(top, stage);
+  if (album) lb.append(cm);
+  let cur = i;
+  const drawCm = () => {
+    if (!album) return;
+    const pid = list[cur]; cm.innerHTML = "";
+    const l = cmList(pid);
+    const box = el("div","cm-list");
+    if (!l.length) box.append(el("div","cm-empty","첫 댓글을 남겨 보세요"));
+    l.forEach(c => {
+      const r = el("div","cm-row", `<b>${esc(c.name)}</b><span>${esc(c.text)}</span><small>${esc(cmTime(c.at))}</small>`);
+      if (c.uid === me.id || canManage()){ const d = el("button","cm-del","지우기"); d.onclick = () => { const all = cmAll(); all[pid] = (all[pid] || []).filter(y => y.id !== c.id); if (!all[pid].length) delete all[pid]; DB.set("comments", all); drawCm(); }; r.append(d); }
+      box.append(r);
+    });
+    cm.append(box);
+    const f = el("form","cm-in"); const t = el("input"); t.placeholder = "댓글 달기"; t.maxLength = 300; t.enterKeyHint = "send";
+    const s = el("button","btn sm","올리기"); s.type = "submit"; f.append(t, s);
+    f.onsubmit = e => {
+      e.preventDefault(); const v = t.value.trim(); if (!v) return;
+      const all = cmAll(); (all[pid] = all[pid] || []).push({ id:uid(), uid:me.id, name:me.name, text:v, at:new Date().toISOString() }); DB.set("comments", all);
+      const owner = (album.by && album.by[pid]) || album.author;
+      if (owner && owner !== me.id) pushNoti({ to:owner, from:me.id, type:"comment", text:`${me.name}님이 ‘${album.title}’ 사진에 댓글을 남겼어요 · ${v.slice(0,30)}` });
+      drawCm(); box.scrollTop = 1e6;
+    };
+    cm.append(f);
+    setTimeout(() => { const b2 = cm.querySelector(".cm-list"); if (b2) b2.scrollTop = 1e6; }, 0);
+  };
+  const show = async () => {
+    cnt.textContent = list.length > 1 ? `${cur+1} / ${list.length}` : "";
+    prev.style.visibility = cur > 0 ? "visible" : "hidden"; next.style.visibility = cur < list.length - 1 ? "visible" : "hidden";
+    im.src = ""; im.src = await BLOB.url(list[cur]); drawCm();
+  };
+  const step = d => { const n = cur + d; if (n < 0 || n >= list.length) return; cur = n; show(); };
+  prev.onclick = e => { e.stopPropagation(); step(-1); }; next.onclick = e => { e.stopPropagation(); step(1); };
+  x.onclick = () => lb.remove();
+  stage.onclick = e => { if (e.target === stage) lb.remove(); };
+  swipeX(stage, () => step(1), () => step(-1));
+  document.body.append(lb); show();
+}
+function cmTime(iso){ const d = new Date(iso); return `${d.getMonth()+1}.${d.getDate()} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`; }
+
+/* ---------- 주보 (종이 주보 모양 · 4쪽) ---------- */
+const OFFER_DEF = ["주정헌금","선교헌금","십일조"];
+const ROM114 = "헬라인이나 야만인이나 지혜 있는 자나 어리석은 자에게 다 내가 빚진 자라";
+function blOffer(b){
+  if (b.offer && b.offer.length) return b.offer;
+  return OFFER_DEF.map((k, i) => ({ k, here:i === 0 ? (b.here || "") : "", far:i === 0 ? (b.far || "") : "" }));
+}
+function blAds(text){
+  const out = []; let cur = null;
+  (text || "").split("\n").forEach(raw => {
+    const s = raw.trim(); if (!s) return;
+    const h = s.match(/^\[(.+)\]$/);
+    if (h){ cur = { h:h[1], lines:[] }; out.push(cur); }
+    else { if (!cur){ cur = { h:"", lines:[] }; out.push(cur); } cur.lines.push(s); }
+  });
+  return out;
+}
+function bulletinView(m){
+  const all = bulletins();
+  if (param === "list") return bulletinArchive(m, all);
+  const b = typeof param === "string" ? all.find(x => x.id === param) : all[0];
+  if (!isPending() && canPost()){ const a = el("button","btn sm", `${icon("plus",16)} 새 주보 쓰기`); a.style.marginBottom = "12px"; a.onclick = () => bulletinForm(); m.append(a); }
+  if (!b){ m.append(el("div","empty", canPost() ? "‘새 주보 쓰기’로 첫 주보를 올려 주세요" : "아직 올라온 주보가 없어요")); return; }
+  const i = all.indexOf(b), nav = el("div","bl-nav");
+  const older = el("button","icon-btn", icon("back")); older.setAttribute("aria-label","지난주");
+  const newer = el("button","icon-btn", icon("next")); newer.setAttribute("aria-label","다음 주");
+  const pend = isPending();
+  const show = id => { if (pend){ param = id; render(); } else go("bulletin", id); };
+  older.disabled = i >= all.length - 1; older.style.opacity = older.disabled ? .3 : 1; older.onclick = () => !older.disabled && show(all[i+1].id);
+  newer.disabled = i <= 0; newer.style.opacity = newer.disabled ? .3 : 1; newer.onclick = () => !newer.disabled && show(all[i-1].id);
+  const mid = el("button","mid", `<b>${esc(fmtDate(b.date))}</b><small>${i === 0 ? "이번 주" : esc(b.week || "")} · 지난 주보 모아 보기</small>`);
+  mid.style.border = "0"; mid.style.background = "none"; mid.onclick = () => { if (pend){ param = "list"; render(); } else go("bulletin", "list"); };
+  nav.append(older, mid, newer); m.append(nav);
+
+  const [yy, mm, dd] = (b.date || today()).split("-");
+  const pages = el("div","bp-pages");
+  const pg = (cls, html) => { const p = el("section","bp " + cls); if (html) p.innerHTML = html; pages.append(p); return p; };
+  // 1쪽 표지
+  pg("bp-cover", `<div class="bp-c-top"><img class="bp-logo" src="logo-full.png" alt="빚진자들 선교회"><div class="bp-date"><b>[${+mm}.${+dd}]</b><small>[${yy} · ${esc(b.week || `${+mm}월`)}]</small></div></div>
+    <div class="bp-stars">${STAR(26)}${STAR(17,"#B07A3C")}${STAR(12)}</div>
+    <div class="bp-akm">AKM 예배 · ALL KLADOS MEETING</div>
+    <h1 class="bp-title">${esc(b.title || "[설교 제목]")}</h1>
+    ${b.ref ? `<div class="bp-ref">[ 본문 · ${esc(b.ref)} ]</div>` : ""}
+    <div class="bp-quote"><span class="bp-qm">“</span><p>${esc(ROM114)}</p><small>로마서 1:14 ·</small></div>`);
+  // 2쪽 사진 · 섬기는 사람 · 계좌
+  const p2 = pg("bp-info");
+  if (b.coverImg){
+    const im = el("img","bp-photo"); im.alt = ""; setImg(im, b.coverImg); p2.append(im);
+    if (b.coverCap) p2.append(el("div","bp-cap", `${STAR(12,"#B07A3C")} [${esc(b.coverCap)}]`));
+  }
+  const sv = (b.servers || SERVERS).filter(x => x[1]);
+  p2.append(el("div","bp-h3", "섬기는 사람"), el("div","bp-kv", sv.map(([k, v]) => `<div><span>${esc(k)}</span>${esc(v)}</div>`).join("")));
+  p2.append(el("div","bp-h3", "후원 계좌"), el("div","bp-kv", ACCOUNTS.map(([k, a, o]) => `<div><span>${esc(k)}</span>${esc(a)}<br>${esc(o)}</div>`).join("")));
+  // 3쪽 예배 순서
+  const qs = (b.questions || []).filter(x => x && x.trim());
+  pg("bp-order", `<h2 class="bp-h2">${STAR(18)} 예배 순서</h2>
+    <div class="bp-part"><div class="bp-ph"><span class="bp-pill">1부</span><b>AKM 예배</b></div><div class="bp-sermon"><b>${esc(b.title || "")}</b> ${b.ref ? `<small>[${esc(b.ref)}]</small>` : ""}</div></div>
+    <div class="bp-part"><div class="bp-ph"><span class="bp-pill">2부</span><b>GBS</b></div>${b.gbsRef ? `<small class="bp-muted">[${esc(b.gbsRef)}]</small>` : ""}${qs.map((q, k) => `<p class="bp-q">${k+1}. ${esc(q)}</p>`).join("")}</div>
+    <div class="bp-part"><div class="bp-ph"><span class="bp-pill">3부</span><b>기도회</b></div>${b.leader ? `<small class="bp-muted">인도 · [${esc(b.leader)}]</small>` : ""}</div>`);
+  // 4쪽 광고 · 예물
+  const ads = blAds(b.ads);
+  const off = blOffer(b);
+  const nm = s => nameList(s).map(n => `<span${n === me.name ? ' class="me"' : ""}>${esc(n)}</span>`).join(" ");
+  const mineAny = off.some(o => [...nameList(o.here), ...nameList(o.far)].includes(me.name));
+  pg("bp-ads", `<h2 class="bp-h2">${STAR(18,"#B07A3C")} 광고</h2>
+    ${ads.length ? ads.map(a => `<div class="bp-ad">${a.h ? `<b>[${esc(a.h)}]</b>` : ""}${a.lines.map(l => `<div>${esc(l)}</div>`).join("")}</div>`).join("") : `<p class="bp-muted">광고가 없어요</p>`}
+    <div class="bp-give"><h3>함께 드린 예물</h3><p>예배 자리에서, 그리고 멀리서 함께 드린 손길에 감사드립니다.</p>
+      <div class="bp-g-lab"><span>예배 자리에서</span><span>개척자 · 후원자</span></div>
+      ${off.map(o => `<div class="bp-g-row"><b>${esc(o.k)}</b><div class="bp-g2"><div>${nm(o.here) || "<i>-</i>"}</div><div>${nm(o.far) || "<i>-</i>"}</div></div></div>`).join("")}
+      ${mineAny ? `<div class="tag" style="margin-top:10px">✓ 내 이름이 있어요</div>` : ""}</div>`);
+  const dots = el("div","bp-dots");
+  const labels = ["표지","섬기는 사람","예배 순서","광고 · 예물"];
+  labels.forEach((t, k) => { const d = el("button", k === 0 ? "on" : "", `<i></i><span>${t}</span>`); d.setAttribute("aria-label", t); d.onclick = () => pages.scrollTo({ left:pages.clientWidth * k, behavior:"smooth" }); dots.append(d); });
+  m.append(dots, pages);
+  let bpK = 0;
+  const fit = () => { const pgk = pages.children[bpK]; if (pgk) pages.style.height = pgk.offsetHeight + "px"; };
+  pages.addEventListener("scroll", () => { const k = Math.round(pages.scrollLeft / Math.max(1, pages.clientWidth)); if (k !== bpK){ bpK = k; dots.querySelectorAll("button").forEach((d, j) => d.classList.toggle("on", j === k)); fit(); } }, { passive:true });
+  try{ const ro = new ResizeObserver(fit); [...pages.children].forEach(c => ro.observe(c)); }catch(e){}
+  setTimeout(fit, 0);
+  if (!pend && canPost()){
+    const r = el("div"); r.style.cssText = "display:flex;gap:8px;margin-top:14px";
+    const e = el("button","btn ghost sm","이 주보 고치기"); e.onclick = () => bulletinForm(b);
+    const d = el("button","btn danger sm","삭제"); d.onclick = () => confirmBox("이 주보를 삭제할까요?", () => { DB.set("bulletins", all.filter(x => x.id !== b.id)); go("bulletin"); });
+    r.append(e, d); m.append(r);
+  }
+}
+function bulletinForm(b){
+  if (!b){
+    const last = bulletins()[0];
+    b = last ? Object.assign(JSON.parse(JSON.stringify(last)), { id:uid(), date:addDays(last.date, 7), title:"", questions:["","",""] }) : { id:uid(), date:today(), week:"", title:"", ref:"", gbsRef:"", questions:["","",""], leader:"", ads:"", here:"", far:"" };
+  }
+  const servers = b.servers || SERVERS;
+  const f = el("div");
+  const two = el("div","two"); two.append(field("날짜","date",b.date,"date"), field("주차 (예: 12월 둘째 주)","week",b.week)); f.append(two);
+  f.append(field("설교 제목","title",b.title), field("본문","ref",b.ref));
+  // 표지 사진
+  f.append(el("div","lab","표지 사진 (한 번 넣으면 다음 주에도 그대로)"));
+  let coverFile = null, coverDrop = false;
+  const cv = el("div","bf-cover");
+  const cvImg = el("img"); cvImg.alt = ""; if (b.coverImg) setImg(cvImg, b.coverImg);
+  const cvBtns = el("div","bf-cbtns");
+  const pick = el("label","btn ghost sm","사진 고르기"); const pin = el("input"); pin.type = "file"; pin.accept = "image/*"; pin.hidden = true; pick.append(pin);
+  const rm = el("button","btn ghost sm","사진 빼기");
+  pin.onchange = () => { if (pin.files[0]){ coverFile = pin.files[0]; coverDrop = false; cvImg.src = URL.createObjectURL(coverFile); cv.classList.add("has"); } };
+  rm.onclick = () => { coverFile = null; coverDrop = true; cvImg.removeAttribute("src"); cv.classList.remove("has"); };
+  cvBtns.append(pick, rm); cv.append(cvImg, cvBtns); if (b.coverImg) cv.classList.add("has");
+  f.append(cv, field("사진 설명 (예: 여름수련회 – 금산 청소년 수련원)","coverCap",b.coverCap || ""));
+  f.append(field("GBS 본문","gbsRef",b.gbsRef));
+  [0,1,2].forEach(i => f.append(field(`나눔 질문 ${i+1}`,`q${i}`,(b.questions||[])[i] || "","textarea")));
+  f.querySelectorAll("textarea[name^=q]").forEach(t => t.rows = 3);
+  f.append(field("기도회 인도자","leader",b.leader));
+  const adsF = field("광고 · [제목] 줄 아래에 내용을 적어요","ads",b.ads,"textarea"); adsF.querySelector("textarea").placeholder = "[CM]\n12.18 애슐리\n12.25 성탄절\n[종강]\n모두 한 학기 수고하셨습니다!"; f.append(adsF);
+  const pins = new Set(b.pins || []);
+  const pinBox = el("div","pin-box"); f.append(pinBox);
+  const drawPins = () => { pinBox.innerHTML = ""; const lines = f.querySelector("[name=ads]").value.split("\n").map(x => x.trim()).filter(Boolean); if (!lines.length) return; pinBox.append(el("div","lab","홈 공지로 띄우기")); lines.forEach(x => { const l = el("label","pin-row"); const c = el("input"); c.type = "checkbox"; c.checked = pins.has(x); c.onchange = () => { c.checked ? pins.add(x) : pins.delete(x); }; l.append(c, el("span", null, esc(x))); pinBox.append(l); }); };
+  f.querySelector("[name=ads]").addEventListener("input", drawPins); drawPins();
+  // 예물
+  f.append(el("div","lab","함께 드린 예물 (이름은 쉼표나 띄어쓰기로)"));
+  let offer = JSON.parse(JSON.stringify(blOffer(b)));
+  const offBox = el("div","bf-off"); f.append(offBox);
+  const readOff = () => { offBox.querySelectorAll(".bf-o").forEach((r, k) => { offer[k] = { k:r.querySelector("[data-k]").value.trim(), here:r.querySelector("[data-h]").value.trim(), far:r.querySelector("[data-f]").value.trim() }; }); };
+  const drawOff = () => {
+    offBox.innerHTML = "";
+    offer.forEach((o, k) => {
+      const r = el("div","bf-o");
+      const kk = el("input"); kk.dataset.k = 1; kk.value = o.k; kk.placeholder = "예물 이름";
+      const del = el("button","icon-btn", "✕"); del.type = "button"; del.setAttribute("aria-label","이 칸 빼기");
+      del.onclick = () => { readOff(); offer.splice(k, 1); drawOff(); };
+      const h = el("input"); h.dataset.h = 1; h.value = o.here; h.placeholder = "예배 자리에서";
+      const fr = el("input"); fr.dataset.f = 1; fr.value = o.far; fr.placeholder = "개척자 · 후원자";
+      const top = el("div","bf-o-top"); top.append(kk, del);
+      r.append(top, h, fr); offBox.append(r);
+    });
+    const add = el("button","btn ghost sm", "＋ 예물 칸 추가"); add.type = "button"; add.onclick = () => { readOff(); offer.push({ k:"", here:"", far:"" }); drawOff(); offBox.querySelector(".bf-o:last-of-type [data-k]").focus(); };
+    offBox.append(add);
+  };
+  drawOff();
+  f.append(el("div","lab","섬기는 사람"));
+  servers.forEach(([k, v], i) => f.append(field(k, "sv" + i, v)));
+  modal("주보 쓰기", f, [{ label:"취소", cls:"ghost" }, { label:"저장", fn:() => {
+    const v = formVals(f);
+    if (!v.date){ toast("날짜를 골라 주세요"); return false; }
+    readOff();
+    const offs = offer.filter(o => o.k || o.here || o.far).map(o => ({ k:o.k || "예물", here:o.here, far:o.far }));
+    const lines = (v.ads || "").split("\n").map(x => x.trim()).filter(Boolean);
+    const nb = Object.assign({}, b, v, { questions:[v.q0, v.q1, v.q2], pins:[...pins].filter(x => lines.includes(x)), servers:servers.map(([k], i) => [k, (v["sv" + i] || "").trim()]), offer:offs,
+      here:offs.map(o => o.here).filter(Boolean).join(", "), far:offs.map(o => o.far).filter(Boolean).join(", ") });
+    delete nb.q0; delete nb.q1; delete nb.q2;
+    servers.forEach((_, i) => delete nb["sv" + i]);
+    (async () => {
+      if (coverFile){ const id = "cv_" + uid(); await BLOB.put(id, await shrinkImage(coverFile)); nb.coverImg = id; }
+      else if (coverDrop) nb.coverImg = "";
+      const isNew = !DB.get("bulletins", []).some(x => x.id === b.id);
+      if (isNew) pushNoti({ to:"all", from:me.id, type:"bulletin", text:`새 주보가 올라왔어요 · ${fmtDate(nb.date)}${nb.title ? " " + nb.title : ""}` });
+      const all = DB.get("bulletins", []).filter(x => x.id !== b.id); all.push(nb);
+      DB.set("bulletins", all); toast("저장했어요"); go("bulletin", nb.id);
+    })();
+  }}]);
+}
+
+/* ---------- 소식지 (월별 · 블로그 모양) ---------- */
+const nlMonthName = s => s ? `${+s.slice(0,4)}년 ${+s.slice(5,7)}월` : "";
+function nlArticle(n){
+  const art = el("article","nl-art");
+  const ph = n.photos || [];
+  const urlOf = p => p.url || null;
+  const mk = (p, cls) => { const im = el("img", cls); im.alt = ""; if (urlOf(p)) im.src = urlOf(p); else setImg(im, p.id); return im; };
+  if (ph[0]) art.append(mk(ph[0], "nl-big"));
+  for (let k = 1; k < ph.length; k += 2){
+    const row = el("div","nl-two"); row.append(mk(ph[k], "")); if (ph[k+1]) row.append(mk(ph[k+1], "")); else row.classList.add("one");
+    art.append(row);
+  }
+  art.append(el("h2","nl-h","군산 지부"));
+  (n.body || "").split(/\n+/).map(s => s.trim()).filter(Boolean).forEach(s => art.append(el("p","nl-p", esc(s))));
+  art.append(el("div","nl-foot", `군산지부 기도편지 · ${esc(nlMonthName(n.month))}`));
+  return art;
+}
+function newsView(m){
+  const list = DB.get("news", []).slice().sort((a, b) => (b.month || b.date || "").localeCompare(a.month || a.date || ""));
+  if (param){
+    const n = list.find(x => x.id === param);
+    if (!n){ m.append(el("div","empty","없는 글이에요")); return; }
+    if (n.month){
+      m.append(el("div","nl-top", `<small>군산지부 기도편지</small><h1>${esc(nlMonthName(n.month))} 소식</h1>`));
+      m.append(nlArticle(n));
+      if (isAdmin()){
+        const r = el("div"); r.style.cssText = "display:flex;gap:8px;margin-top:18px";
+        const e = el("button","btn ghost sm","고치기"); e.onclick = () => newsForm(n);
+        const d = el("button","btn danger sm","삭제"); d.onclick = () => confirmBox("이 소식지를 삭제할까요?", () => { DB.set("news", DB.get("news", []).filter(x => x.id !== n.id)); (n.photos || []).forEach(p => BLOB.del(p.id)); go("news"); });
+        r.append(e, d); m.append(r);
+      }
+      return;
+    }
+    const a = userById(n.author);
+    const art = el("article","nw-art");
+    if (n.img){ const im = el("img","nw-hero"); im.alt = ""; setImg(im, n.img); art.append(im); }
+    art.append(el("div","nw-date", `${fmtDate(n.date)}${a ? " · " + esc(a.name) : ""}`), el("h1","nw-title", esc(n.title)), el("div","post-body", esc(n.body)));
+    if (isAdmin()){ const d = el("button","btn danger sm","삭제"); d.style.marginTop = "20px"; d.onclick = () => confirmBox("이 글을 삭제할까요?", () => { DB.set("news", DB.get("news", []).filter(x => x.id !== n.id)); if (n.img) BLOB.del(n.img); go("news"); }); art.append(d); }
+    m.append(art); return;
+  }
+  const hd = el("div","pg-head", `<h1>소식지</h1>`);
+  if (isAdmin()){ const add = el("button","btn sm", `${icon("plus",14)} 새 소식`); add.onclick = () => newsForm(); hd.append(add); }
+  m.append(hd);
+  if (!list.length){ m.append(el("div","empty","아직 소식이 없어요")); return; }
+  list.forEach((n, i) => {
+    const title = n.month ? `${nlMonthName(n.month)} 소식` : n.title;
+    const cover = n.month ? (n.photos && n.photos[0] ? n.photos[0].id : "") : n.img;
+    const sub = n.month ? `${(n.body || "").replace(/\s+/g, " ").slice(0, 60)}` : (n.body || "").slice(0, 70);
+    const cnt = n.month && n.photos ? `사진 ${n.photos.length}장` : fmtDate(n.date);
+    if (i === 0){
+      const c = el("button","nw-big");
+      const ph = el("div","nw-ph"); if (cover){ const im = el("img"); im.alt = ""; setImg(im, cover); ph.append(im); } else ph.innerHTML = icon("news", 34);
+      c.append(ph, el("div","nw-tx", `<small>${esc(cnt)}</small><b>${esc(title)}</b><p>${esc(sub)}</p>`));
+      c.onclick = () => go("news", n.id); m.append(c); return;
+    }
+    const c = el("button","nw-row");
+    const th = el("div","nw-th"); if (cover){ const im = el("img"); im.alt = ""; setImg(im, cover); th.append(im); } else th.innerHTML = icon("news", 20);
+    c.append(th, el("div","nw-tx", `<small>${esc(cnt)}</small><b>${esc(title)}</b>`));
+    c.onclick = () => go("news", n.id); m.append(c);
+  });
+}
+async function copyText(t){
+  try{ await navigator.clipboard.writeText(t); return true; }catch(e){}
+  try{ const ta = el("textarea"); ta.value = t; ta.style.cssText = "position:fixed;top:-1000px"; document.body.append(ta); ta.select(); const ok = document.execCommand("copy"); ta.remove(); return ok; }catch(e){ return false; }
+}
+function newsForm(n){
+  const isNew = !n;
+  const d0 = today();
+  n = n ? JSON.parse(JSON.stringify(n)) : { id:uid(), month:d0.slice(0,7), photos:[], keys:"", body:"", prayer:"" };
+  const items = (n.photos || []).map(p => ({ id:p.id, cap:p.cap || "" }));
+  const f = el("div","nl-form");
+  const mf = field("몇 월 소식","month",n.month,"month"); f.append(mf);
+  f.append(el("div","lab","사진 · 첫 장이 큰 사진이에요. 옆에 사진 설명을 적어 주세요"));
+  const pBox = el("div","nl-ph-list"); f.append(pBox);
+  const readCaps = () => pBox.querySelectorAll(".nl-ph-row").forEach((r, k) => { items[k].cap = r.querySelector("textarea").value; });
+  const drawP = () => {
+    pBox.innerHTML = "";
+    items.forEach((it, k) => {
+      const r = el("div","nl-ph-row");
+      const im = el("img"); im.alt = ""; if (it.file) im.src = it.url || (it.url = URL.createObjectURL(it.file)); else setImg(im, it.id);
+      const cap = el("textarea"); cap.rows = 2; cap.value = it.cap; cap.placeholder = k === 0 ? "예: AKM 예배, 임주은 학사 간식 섬김" : "이 사진 설명";
+      const tools = el("div","nl-ph-tools");
+      const up = el("button","icon-btn","↑"), dn = el("button","icon-btn","↓"), rm = el("button","icon-btn","✕");
+      [up, dn, rm].forEach(b => b.type = "button");
+      up.setAttribute("aria-label","위로"); dn.setAttribute("aria-label","아래로"); rm.setAttribute("aria-label","빼기");
+      up.disabled = k === 0; dn.disabled = k === items.length - 1;
+      up.onclick = () => { readCaps(); [items[k-1], items[k]] = [items[k], items[k-1]]; drawP(); };
+      dn.onclick = () => { readCaps(); [items[k+1], items[k]] = [items[k], items[k+1]]; drawP(); };
+      rm.onclick = () => { readCaps(); items.splice(k, 1); drawP(); };
+      tools.append(up, dn, rm);
+      const no = el("span","nl-no", k === 0 ? "큰 사진" : String(k+1));
+      const left = el("div","nl-ph-l"); left.append(im, no);
+      r.append(left, cap, tools); pBox.append(r);
+    });
+    const add = el("label","btn ghost sm","＋ 사진 추가"); const inp = el("input"); inp.type = "file"; inp.accept = "image/*"; inp.multiple = true; inp.hidden = true; add.append(inp);
+    inp.onchange = () => { readCaps(); [...inp.files].forEach(file => items.push({ file, cap:"" })); drawP(); };
+    pBox.append(add);
+  };
+  drawP();
+  const kf = field("핵심 말 (사진에 없는 이야기 · 감사 인사 등)","keys",n.keys || "","textarea"); kf.querySelector("textarea").rows = 3; f.append(kf);
+  const pf = field("기도 부탁 한 줄 (Claude에게 보낼 글에만 들어가요)","prayer",n.prayer || ""); pf.querySelector("input").placeholder = "예: 주를 바라보는 제자가 되도록"; f.append(pf);
+  const cp = el("button","btn light block", "Claude에게 보낼 글 복사"); cp.type = "button";
+  cp.onclick = async () => {
+    readCaps(); const v = formVals(f);
+    const t = [`[군산 DSM 소식지 부탁]`, `${nlMonthName(v.month)} 군산지부 소식지 본문을 지난 소식지 말투로 써 줘. 사진 순서대로 이야기가 이어지게, 문단은 3~5개로.`, ``, `사진 순서와 설명:`]
+      .concat(items.map((it, k) => `${k+1}. ${k === 0 ? "(큰 사진) " : ""}${(it.cap || "").trim() || "(설명 없음)"}`))
+      .concat(["", "핵심 말:", (v.keys || "").trim() || "(없음)", "", `기도 부탁: ${(v.prayer || "").trim() || "(없음)"}`]).join("\n");
+    toast(await copyText(t) ? "복사했어요. Claude에게 붙여 넣어 주세요" : "복사하지 못했어요");
+  };
+  f.append(cp);
+  const bf = field("본문 (Claude가 써 준 글을 붙여 넣기)","body",n.body || "","textarea"); bf.querySelector("textarea").rows = 8; f.append(bf);
+  const collect = () => { readCaps(); const v = formVals(f); return { v, photos:items.map(it => ({ id:it.id, url:it.file ? (it.url || URL.createObjectURL(it.file)) : null, cap:it.cap })) }; };
+  const pv = el("button","btn ghost block","미리보기"); pv.type = "button";
+  pv.onclick = () => { const { v, photos } = collect(); const box = el("div","nl-prev"); box.append(nlArticle({ month:v.month, body:v.body, prayer:v.prayer, photos })); modal(`${nlMonthName(v.month)} 소식 미리보기`, box, [{ label:"닫기", cls:"ghost" }]); };
+  f.append(pv);
+  modal(isNew ? "새 소식지" : "소식지 고치기", f, [{ label:"취소", cls:"ghost" }, { label:"올리기", fn:() => {
+    const { v } = collect();
+    if (!v.month){ toast("몇 월 소식인지 골라 주세요"); return false; }
+    if (!items.length){ toast("사진을 한 장 이상 넣어 주세요"); return false; }
+    if (!(v.body || "").trim()){ toast("본문을 넣어 주세요"); return false; }
+    (async () => {
+      toast("올리는 중…");
+      const photos = [];
+      for (const it of items){
+        if (it.file){ const id = "nl_" + uid(); await BLOB.put(id, await shrinkImage(it.file)); photos.push({ id, cap:(it.cap || "").trim() }); }
+        else photos.push({ id:it.id, cap:(it.cap || "").trim() });
+      }
+      const keep = new Set(photos.map(p => p.id));
+      (n.photos || []).forEach(p => { if (!keep.has(p.id)) BLOB.del(p.id); });
+      const nn = Object.assign(n, { month:v.month, keys:(v.keys || "").trim(), prayer:(v.prayer || "").trim(), body:(v.body || "").trim(), photos, author:me.id, date:n.date || today(), title:`${nlMonthName(v.month)} 소식` });
+      const list = DB.get("news", []).filter(x => x.id !== nn.id); list.push(nn); DB.set("news", list);
+      if (isNew) pushNoti({ to:"all", from:me.id, type:"news", text:`새 소식지 · ${nlMonthName(v.month)} 소식` });
+      toast("올렸어요"); go("news", nn.id);
+    })();
+  }}]);
+}
+
+/* ---------- 큐티 · 해마다 1월 1일 시작 (2026년은 11월 16일 순서 그대로) ---------- */
+const QT_AUTO = [[42,1,1,13],[42,1,14,26],[42,1,27,38],[42,1,39,51],[42,2,1,12],[42,2,13,25],[42,3,1,12],[42,3,13,24],[42,3,25,36],[42,4,1,14],[42,4,15,27],[42,4,28,40],[42,4,41,54],[42,5,1,12],[42,5,13,24],[42,5,25,35],[42,5,36,47],[42,6,1,14],[42,6,15,28],[42,6,29,43],[42,6,44,57],[42,6,58,71],[42,7,1,13],[42,7,14,26],[42,7,27,40],[42,7,41,53],[42,8,1,15],[42,8,16,30],[42,8,31,44],[42,8,45,59],[42,9,1,14],[42,9,15,27],[42,9,28,41],[42,10,1,14],[42,10,15,28],[42,10,29,42],[42,11,1,14],[42,11,15,28],[42,11,29,43],[42,11,44,57],[42,12,1,12],[42,12,13,25],[42,12,26,38],[42,12,39,50],[42,13,1,13],[42,13,14,25],[42,13,26,38],[42,14,1,10],[42,14,11,21],[42,14,22,31],[42,15,1,14],[42,15,15,27],[42,16,1,11],[42,16,12,22],[42,16,23,33],[42,17,1,13],[42,17,14,26],[42,18,1,13],[42,18,14,27],[42,18,28,40],[42,19,1,14],[42,19,15,28],[42,19,29,42],[42,20,1,10],[42,20,11,21],[42,20,22,31],[42,21,1,12],[42,21,13,25],[43,1,1,13],[43,1,14,26],[43,2,1,12],[43,2,13,24],[43,2,25,35],[43,2,36,47],[43,3,1,13],[43,3,14,26],[43,4,1,12],[43,4,13,25],[43,4,26,37],[43,5,1,14],[43,5,15,28],[43,5,29,42],[43,6,1,15],[43,7,1,15],[43,7,16,30],[43,7,31,45],[43,7,46,60],[43,8,1,13],[43,8,14,27],[43,8,28,40],[43,9,1,14],[43,9,15,29],[43,9,30,43],[43,10,1,12],[43,10,13,24],[43,10,25,36],[43,10,37,48],[43,11,1,15],[43,11,16,30],[43,12,1,12],[43,12,13,25],[43,13,1,13],[43,13,14,26],[43,13,27,39],[43,13,40,52],[43,14,1,14],[43,14,15,28],[43,15,1,14],[43,15,15,27],[43,15,28,41],[43,16,1,13],[43,16,14,27],[43,16,28,40],[43,17,1,11],[43,17,12,23],[43,17,24,34],[43,18,1,14],[43,18,15,28],[43,19,1,14],[43,19,15,27],[43,19,28,41],[43,20,1,13],[43,20,14,25],[43,20,26,38],[43,21,1,13],[43,21,14,27],[43,21,28,40],[43,22,1,15],[43,22,16,30],[43,23,1,12],[43,23,13,23],[43,23,24,35],[43,24,1,14],[43,24,15,27],[43,25,1,14],[43,25,15,27],[43,26,1,11],[43,26,12,21],[43,26,22,32],[43,27,1,15],[43,27,16,29],[43,27,30,44],[43,28,1,10],[43,28,11,21],[43,28,22,31],[49,1,1,15],[49,1,16,30],[49,2,1,15],[49,2,16,30],[49,3,1,10],[49,3,11,21],[49,4,1,12],[49,4,13,23],[48,1,1,12],[48,1,13,23],[48,2,1,11],[48,2,12,22],[48,3,1,10],[48,3,11,21],[48,4,1,11],[48,4,12,21],[48,4,22,32],[48,5,1,11],[48,5,12,22],[48,5,23,33],[48,6,1,12],[48,6,13,24],[58,1,1,14],[58,1,15,27],[58,2,1,13],[58,2,14,26],[58,3,1,9],[58,3,10,18],[58,4,1,8],[58,4,9,17],[58,5,1,10],[58,5,11,20],[18,1,1,6],[18,2,1,12],[18,3,1,8],[18,4,1,8],[18,5,1,12],[18,6,1,10],[18,7,1,17],[18,8,1,9],[18,9,1,20],[18,10,1,18],[18,11,1,7],[18,12,1,8],[18,13,1,6],[18,14,1,7],[18,15,1,5],[18,16,1,11],[18,17,1,15],[18,18,1,12],[18,18,13,25],[18,18,26,38],[18,18,39,50],[18,19,1,14],[18,20,1,9],[18,21,1,13],[18,22,1,10],[18,22,11,21],[18,22,22,31],[18,23,1,6],[18,24,1,10],[18,25,1,11],[18,25,12,22],[18,26,1,12],[18,27,1,14],[18,28,1,9],[18,29,1,11],[18,30,1,12],[18,31,1,12],[18,31,13,24],[18,32,1,11],[18,33,1,11],[18,33,12,22],[18,34,1,11],[18,34,12,22],[18,35,1,14],[18,35,15,28],[18,36,1,12],[18,37,1,13],[18,37,14,27],[18,37,28,40],[18,38,1,11],[18,38,12,22],[18,39,1,13],[18,40,1,17],[18,41,1,13],[18,42,1,11],[18,43,1,5],[18,44,1,13],[18,44,14,26],[18,45,1,17],[18,46,1,11],[18,47,1,9],[18,48,1,14],[18,49,1,20],[18,50,1,12],[18,50,13,23],[18,51,1,19],[18,52,1,9],[18,53,1,6],[18,54,1,7],[18,55,1,12],[18,55,13,23],[18,56,1,13],[18,57,1,11],[18,58,1,11],[18,59,1,17],[18,60,1,12],[18,61,1,8],[18,62,1,12],[18,63,1,11],[18,64,1,10],[18,65,1,13],[18,66,1,20],[18,67,1,7],[18,68,1,12],[18,68,13,23],[18,68,24,35],[18,69,1,12],[18,69,13,24],[18,69,25,36],[18,70,1,5],[18,71,1,12],[18,71,13,24],[18,72,1,20],[18,73,1,14],[18,73,15,28],[18,74,1,12],[18,74,13,23],[18,75,1,10],[18,76,1,12],[18,77,1,20],[18,78,1,14],[18,78,15,29],[18,78,30,43],[18,78,44,58],[18,78,59,72],[18,79,1,13],[18,80,1,19],[18,81,1,16],[18,82,1,8],[18,83,1,18],[18,84,1,12],[18,85,1,13],[18,86,1,17],[18,87,1,7],[18,88,1,18],[18,89,1,13],[18,89,14,26],[18,89,27,39],[18,89,40,52],[18,90,1,17],[18,91,1,16],[18,92,1,15],[18,93,1,5],[18,94,1,12],[18,94,13,23],[18,95,1,11],[18,96,1,13],[18,97,1,12],[18,98,1,9],[18,99,1,9],[18,100,1,5],[18,101,1,8],[18,102,1,14],[18,102,15,28],[18,103,1,11],[18,103,12,22],[18,104,1,12],[18,104,13,23],[18,104,24,35],[18,105,1,15],[18,105,16,30],[18,105,31,45],[18,106,1,12],[18,106,13,24],[18,106,25,36],[18,106,37,48],[18,107,1,14],[18,107,15,29],[18,107,30,43],[18,108,1,13],[18,109,1,10],[18,109,11,21],[18,109,22,31]];
+const QT_QS = ["오늘 말씀에서 마음에 남는 구절은 무엇인가요?","오늘 하루 붙들고 살 한 가지는 무엇인가요?"];
+const QT_MK = QT_PLAN.map(p => Object.assign({ b:40, cv:p.vs.map(([c, v]) => [c, v]) }, p));
+const QT_YEAR = QT_MK.concat(QT_AUTO.map(([b, c, v1, v2]) => {
+  const u = unitOf(b), whole = v1 === 1 && v2 === BIBLEN(b, c);
+  const ref = `${BNAME[b]} ${c}${u}${whole ? "" : ` ${v1}-${v2}절`}`;
+  return { b, ref, short:`${BABBR[b]}${c}:${v1}-${v2}`, title:ref, qs:QT_QS, cv:Array.from({ length:v2 - v1 + 1 }, (_, k) => [c, v1 + k]), auto:true };
+}));
+function BIBLEN(b, c){ const a = QT_AUTO.filter(x => x[0] === b && x[1] === c); return a.length ? Math.max(...a.map(x => x[3])) : 0; }
+const qtLegacy = y => y === 2026;
+const qtPlanOf = y => qtLegacy(y) ? QT_MK : QT_YEAR;
+function qtDay(s){
+  const y = +s.slice(0,4);
+  if (qtLegacy(y)){
+    const n = Math.round((dparse(s) - dparse(QT_START)) / 86400000);
+    if (n < 0) return { before:true, n, y };
+    const week = Math.floor(n/7), dow = n % 7;
+    if (dow === 6) return { review:true, week, n, y, rkey:String(week) };
+    const idx = week*6 + dow;
+    return { idx, p:QT_MK[idx], n, week, y, key:String(idx) };
+  }
+  const d = dparse(s), j1 = new Date(y, 0, 1);
+  if (d.getDay() === 0) return { review:true, y, rkey:`${y}-${s}`, sunday:s };
+  let idx = 0; for (let t = new Date(j1); t < d; t.setDate(t.getDate()+1)) if (t.getDay() !== 0) idx++;
+  return { idx, p:QT_YEAR[idx], y, key:`${y}-${idx}` };
+}
+function qtDateOfKey(key){
+  if (!String(key).includes("-")) return qtDateOf(+key);
+  const [y, i] = String(key).split("-").map(Number);
+  let idx = -1; const t = new Date(y, 0, 1);
+  while (true){ if (t.getDay() !== 0){ idx++; if (idx === i) return dstr(t); } t.setDate(t.getDate()+1); }
+}
+const qtTr = () => DB.get(`qttr.${me.id}`, "krv");
+async function qtTexts(p, tr){
+  if (tr === "krv" && p.vs) return p.vs.map(([c, v, t]) => [c, v, t, ""]);
+  const B = await loadTr(tr);
+  return p.cv.map(([c, v]) => {
+    let t = ((B[p.b] || [])[c-1] || [])[v-1] || "(없음)", h = "";
+    const mh = t.match(/^<([^>]+)>\s*/); if (mh){ h = mh[1]; t = t.slice(mh[0].length); }
+    return [c, v, t, h];
+  });
+}
+function qtStreak(st){
+  let c = 0, d = today(), info = qtDay(d);
+  if (info.p && !st.done[info.key]) d = addDays(d, -1);
+  for (let k = 0; k < 800; k++){
+    info = qtDay(d);
+    if (info.before) break;
+    if (info.review){ d = addDays(d, -1); continue; }
+    if (!info.p || !st.done[info.key]) break;
+    c++; d = addDays(d, -1);
+  }
+  return c;
+}
+function qtView(m){
+  const ph = el("div","ph", `<div><h1>큐티</h1><p>날마다 말씀 앞에</p></div>`);
+  const tabs = el("div","seg");
+  [["today","오늘"],["cal","달력"],["list","전체 본문"]].forEach(([k,l]) => { const b = el("button", qtTab === k ? "on" : "", l); b.onclick = () => { qtTab = k; if (k === "today") qtDate = null; render(); }; tabs.append(b); });
+  ph.append(tabs); m.append(ph);
+  if (qtTab === "cal") return qtCal(m);
+  if (qtTab === "list") return qtList(m);
+  const date = qtDate || (typeof param === "string" && /^\d{4}-/.test(param) ? param : today());
+  const nav = el("div","qt-date");
+  const prev = el("button","tb","‹"), next = el("button","tb","›");
+  prev.onclick = () => { qtDate = addDays(date, -1); render(); };
+  next.onclick = () => { qtDate = addDays(date, 1); render(); };
+  nav.append(prev, el("b", null, fmtK(date) + (date === today() ? " · 오늘" : "")), next);
+  if (date !== today()){ const t = el("button","tb","오늘로"); t.onclick = () => { qtDate = null; render(); }; nav.append(t); }
+  m.append(nav);
+  const info = qtDay(date);
+  if (info.before){
+    m.append(el("div","empty", `큐티는 <b>${fmtK(QT_START)}</b>에 시작해요.<br>월~토는 본문 묵상, 주일은 한 주 돌아보기예요.`));
+    const b = el("button","btn light","첫 본문 미리 보기"); b.style.marginTop = "12px"; b.onclick = () => { qtDate = QT_START; render(); }; m.append(b);
+    return;
+  }
+  if (info.review) return qtReview(m, info, date);
+  if (!info.p){
+    if (qtLegacy(info.y)) m.append(el("div","empty", `올해 마가복음 큐티를 모두 마쳤어요. 수고했어요! 🎉<br>1월 1일에 새 큐티가 시작돼요.`));
+    else m.append(el("div","empty","올해 큐티 본문을 모두 마쳤어요. 수고했어요! 🎉"));
+    return;
+  }
+  qtPassage(m, info, date);
+}
+async function qtPassage(m, info, date){
+  const p = info.p, key = info.key, idx = info.idx, plan = qtPlanOf(info.y);
+  const st = qtState(), nb = notebook("qt.mk" + key), tr = qtTr();
+  const hl = new Set(st.hl[key] || []);
+  const head = el("div","qt-head");
+  head.append(el("div","lesson-no", `${info.y}년 큐티 · ${idx+1}일째 / ${qtYearTotal(info.y)} · ${esc(BNAME[p.b])}`), el("h1", null, esc(p.title)), p.title !== p.ref ? el("div","qt-ref", esc(p.ref)) : el("div"));
+  m.append(head);
+  const tools = el("div","qt-tools");
+  const trs = el("div","seg qt-trs");
+  [["krv","개역개정"],["easy","쉬운성경"]].forEach(([k, l]) => { const b = el("button", tr === k ? "on" : "", l); b.onclick = () => { DB.set(`qttr.${me.id}`, k); render(); }; trs.append(b); });
+  const fm = el("button","tb","가−"), fp = el("button","tb","가+");
+  const body = el("div","qt-body"); body.style.fontSize = qtFont + "px";
+  const setF = v => { qtFont = Math.max(14, Math.min(28, v)); DB.set("qtFont", qtFont); body.style.fontSize = qtFont + "px"; };
+  fm.onclick = () => setF(qtFont - 2); fp.onclick = () => setF(qtFont + 2);
+  tools.append(trs, el("span","muted","글씨"), fm, fp);
+  m.append(tools, el("div","muted qt-tip2","구절을 누르면 형광펜 · ☆로 오늘의 한 절"));
+  body.append(el("div","muted","본문을 불러오는 중…")); m.append(body);
+  let vs;
+  try{ vs = await qtTexts(p, tr); }catch(e){ body.innerHTML = ""; body.append(el("div","empty","본문을 불러오지 못했어요. 인터넷을 확인해 주세요")); return; }
+  if (!m.isConnected) return;
+  body.innerHTML = "";
+  const multi = vs.length && vs[0][0] !== vs[vs.length-1][0];
+  let curCh = null;
+  vs.forEach(([c, v, t, h]) => {
+    const k2 = `${c}:${v}`;
+    if (c !== curCh && multi) body.append(el("div","qt-ch", `${c}${unitOf(p.b)}`));
+    curCh = c;
+    if (h) body.append(el("div","qt-sh", esc(h)));
+    const row = el("div","qt-v" + (hl.has(k2) ? " hl" : "") + (st.star[key] === k2 ? " star" : "") + (t === "(없음)" ? " none" : ""));
+    row.append(el("span","vn", v), el("span","vt", esc(t)));
+    const sb = el("button","vstar", st.star[key] === k2 ? "★" : "☆");
+    sb.onclick = e => { e.stopPropagation(); const s2 = qtState(); if (s2.star[key] === k2) delete s2.star[key]; else s2.star[key] = k2; qtSave(s2); render(); };
+    row.append(sb);
+    row.onclick = () => { const s2 = qtState(); const set = new Set(s2.hl[key] || []); set.has(k2) ? set.delete(k2) : set.add(k2); s2.hl[key] = [...set]; qtSave(s2); row.classList.toggle("hl"); };
+    body.append(row);
+  });
+  const guide = el("div","qt-guide");
+  guide.append(el("div","qt-guide-t","길잡이 질문"));
+  (p.qs || QT_QS).forEach(q => guide.append(el("p", null, "· " + esc(q))));
+  m.append(guide);
+  m.append(el("h2","qt-h2","묵상 노트"), penBar());
+  const starKey = st.star[key];
+  const sv = starKey ? vs.find(([c, v]) => `${c}:${v}` === starKey) : null;
+  const ab = BABBR[p.b];
+  const one = el("div","q");
+  one.append(el("div","q-head", `<div class="num blank">1</div><div class="q-text">오늘의 한 절 <span class="req">필수</span></div>`));
+  one.append(sv ? el("div","verse", `<b>${esc(ab)}${sv[0]}:${sv[1]}</b>${esc(sv[2])}`) : el("p","muted","본문에서 마음에 남은 구절의 ☆를 눌러 주세요."));
+  m.append(one);
+  const steps = [["2","묵상","무엇을 보았나요? 무슨 뜻일까요? 하나님은 어떤 분이신가요?","med"],["3","적용 <span class=\"req\">필수</span>","오늘 실천할 것 한 가지 (회개할 죄, 순종할 말씀, 따를 본보기, 붙들 약속)","app"],["4","기도","오늘 말씀으로 드리는 기도","pray"]];
+  const doneBtn = el("button","btn block qt-done");
+  const refreshDone = () => {
+    const ok = !!starKey && nb.has("app");
+    const s2 = qtState(), isDone = !!s2.done[key];
+    doneBtn.disabled = !ok && !isDone;
+    doneBtn.textContent = isDone ? "✓ 큐티 완료" : ok ? "아멘, 큐티 완료" : "오늘의 한 절과 적용을 적으면 완료할 수 있어요";
+    doneBtn.classList.toggle("is-done", isDone);
+  };
+  steps.forEach(([n, t, ph, id]) => {
+    const c = el("div","q"); c.append(el("div","q-head", `<div class="num blank">${n}</div><div class="q-text">${t}</div>`));
+    const part = el("div","part"); part.append(answerBox(nb, id, { placeholder:ph, small:true, onChange:refreshDone })); c.append(part); m.append(c);
+  });
+  doneBtn.onclick = () => { const s2 = qtState(); if (s2.done[key]) delete s2.done[key]; else s2.done[key] = today(); qtSave(s2); render(); };
+  m.append(doneBtn); refreshDone();
+  if (st.done[key] && sv){
+    const card = el("div","verse-card");
+    card.innerHTML = `<div class="vc-t">${esc(sv[2])}</div><div class="vc-r">${esc(BNAME[p.b])} ${sv[0]}:${sv[1]}</div><div class="vc-a">${esc(fmtK(date))} · 나의 적용</div><div class="vc-app">${esc((nb.text.app || "").trim() || "손글씨로 적었어요 ✍")}</div>`;
+    const cp = el("button","btn light sm","말씀 복사");
+    cp.onclick = async () => { toast(await copyText(`${sv[2]} (${ab}${sv[0]}:${sv[1]})`) ? "복사했어요" : "복사할 수 없는 화면이에요"); };
+    m.append(el("h2","qt-h2","오늘의 말씀 카드"), card, cp);
+  }
+  const cnt = Object.keys(qtState().done).length, tre = qtTree(cnt);
+  m.append(el("div","qt-tree", `<span class="ti">${tre.ic}</span><div><b>나의 말씀 나무 · ${tre.name}</b><small>큐티 ${cnt}번 · 연속 ${qtStreak(qtState())}일 · ${tre.next}</small></div>`));
+  m.append(el("p","foot", `${p.auto ? "길잡이 질문은 공통 질문이에요." : "길잡이 질문은 초안이에요."} 성경 본문: ${tr === "easy" ? "쉬운성경" : "개역개정"}`));
+}
+function qtReview(m, info, date){
+  const st = qtState(), nb = notebook("qt.review" + info.rkey);
+  const days = [];
+  if (qtLegacy(info.y)){ for (let k = 0; k < 6; k++){ const idx = info.week*6 + k; if (QT_MK[idx]) days.push({ key:String(idx), p:QT_MK[idx], d:qtDateOf(idx) }); } }
+  else { for (let k = 6; k >= 1; k--){ const d = addDays(date, -k); if (+d.slice(0,4) !== info.y) continue; const x = qtDay(d); if (x.p) days.push({ key:x.key, p:x.p, d }); } }
+  m.append(el("div","qt-head", `<div class="lesson-no">${info.y}년 큐티 · 주일</div><h1>한 주 돌아보기</h1><div class="qt-ref">주일에는 본문 대신 지난 한 주를 돌아봐요</div>`));
+  const list = el("div","list");
+  days.forEach(({ key, p, d }) => {
+    const sk = st.star[key], vv = sk && p.vs ? p.vs.find(([c,v]) => `${c}:${v}` === sk) : null;
+    const app = notebook("qt.mk" + key).text.app;
+    const it = el("button","item", `<span class="tag ${st.done[key] ? "" : "gray"}">${st.done[key] ? "✓" : "–"}</span><div class="grow"><small>${esc(fmtK(d))} · ${esc(p.short)}</small><b>${vv ? esc(vv[2]) : esc(p.title)}</b>${app ? `<small>적용: ${esc(app.trim().slice(0,60))}</small>` : ""}</div><span class="chev">›</span>`);
+    it.onclick = () => { qtDate = d; render(); };
+    list.append(it);
+  });
+  if (!days.length) list.append(el("div","empty","돌아볼 본문이 없어요"));
+  m.append(list, penBar());
+  [["이번 주 가장 마음에 남은 말씀과 그 이유","best"],["지킨 적용과 지키지 못한 적용","keep"],["다음 주를 위한 기도","pray"]].forEach(([t,id],i) => {
+    const c = el("div","q"); c.append(el("div","q-head", `<div class="num blank">${i+1}</div><div class="q-text">${t}</div>`));
+    const part = el("div","part"); part.append(answerBox(nb, id, { small:true })); c.append(part); m.append(c);
+  });
+}
+function qtYearTotal(y){ if (qtLegacy(y)) return QT_MK.length; let n = 0; for (let t = new Date(y, 0, 1); t.getFullYear() === y; t.setDate(t.getDate()+1)) if (t.getDay() !== 0) n++; return Math.min(n, QT_YEAR.length); }
+function qtViewYear(){ return +(qtDate || today()).slice(0,4); }
+function qtCal(m){
+  const st = qtState(), cnt = Object.keys(st.done).length, tre = qtTree(cnt), y = qtViewYear();
+  const yb = el("div","qt-year");
+  const a = el("button","tb","‹"), z = el("button","tb","›");
+  a.onclick = () => { qtDate = `${y-1}-12-31`; render(); }; z.onclick = () => { qtDate = `${y+1}-01-01`; render(); };
+  yb.append(a, el("b", null, `${y}년`), z);
+  m.append(el("div","qt-tree big", `<span class="ti">${tre.ic}</span><div><b>나의 말씀 나무 · ${tre.name}</b><small>큐티 ${cnt}번 · 연속 ${qtStreak(st)}일 · ${tre.next}</small></div>`), yb);
+  const startMo = qtLegacy(y) ? 10 : 0;
+  for (let mo = startMo; mo < 12; mo++){
+    const box = el("div","cal"); box.append(el("div","cal-t", `${y}년 ${mo+1}월`));
+    const g = el("div","cal-g"); WD.forEach(w => g.append(el("div","cal-w", w)));
+    const first = new Date(y, mo, 1).getDay(), dn = new Date(y, mo+1, 0).getDate();
+    for (let i = 0; i < first; i++) g.append(el("div"));
+    for (let d = 1; d <= dn; d++){
+      const ds = dstr(new Date(y, mo, d)), info = qtDay(ds);
+      const has = !info.before && (info.review || info.p);
+      const done = info.key && st.done[info.key];
+      const c = el("button","cal-d" + (ds === today() ? " today" : "") + (done ? " done" : "") + (!has ? " off" : "") + (info.review ? " rv" : ""), `${d}`);
+      if (has){ c.title = info.review ? "한 주 돌아보기" : info.p.short; c.onclick = () => { qtTab = "today"; qtDate = ds; render(); }; }
+      g.append(c);
+    }
+    box.append(g); m.append(box);
+  }
+}
+function qtList(m){
+  const st = qtState(), y = qtViewYear(), plan = qtPlanOf(y);
+  const yb = el("div","qt-year");
+  const a = el("button","tb","‹"), z = el("button","tb","›");
+  a.onclick = () => { qtDate = `${y-1}-12-31`; render(); }; z.onclick = () => { qtDate = `${y+1}-01-01`; render(); };
+  yb.append(a, el("b", null, `${y}년 본문`), z); m.append(yb);
+  const l = el("div","list");
+  const yEnd = `${y}-12-31`;
+  plan.forEach((p, idx) => {
+    const key = qtLegacy(y) ? String(idx) : `${y}-${idx}`;
+    const d = qtDateOfKey(key);
+    if (d > yEnd) return;
+    const it = el("button","item", `<span class="tag ${st.done[key] ? "" : "gray"}">${st.done[key] ? "✓" : idx+1}</span><div class="grow"><small>${esc(fmtK(d))}</small><b>${esc(p.title)}</b>${p.title !== p.ref ? `<small>${esc(p.ref)}</small>` : ""}</div><span class="chev">›</span>`);
+    it.onclick = () => { qtTab = "today"; qtDate = d; render(); };
+    l.append(it);
+  });
+  m.append(l);
+}
+
 /* ---------- 시작 ---------- */
 (function(){
+  navInit();
   if (FB_CONFIG){ fbStart(); return; }
   const sid = DB.get("session",""); const u = sid && userById(sid); if (u && u.role !== "거절"){ me = u; } render(); if (me){ afterLogin(); setTimeout(checkAlarms, 800); }
 })();
