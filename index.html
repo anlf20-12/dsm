@@ -1172,9 +1172,25 @@ function modal(title, bodyEl, actions){
   m.append(el("h2", null, esc(title)), bodyEl);
   const act = el("div","actions");
   const close = () => bg.remove();
-  actions.forEach(a => { const b = el("button", "btn " + (a.cls || ""), esc(a.label)); b.onclick = () => { if (a.fn && a.fn() === false) return; close(); }; act.append(b); });
+  const isForm = !!bodyEl.querySelector("input:not([type=checkbox]):not([type=file]),textarea,select") || bodyEl.matches("input,textarea,select");
+  let dirty = false;
+  m.addEventListener("input", () => { dirty = true; }); m.addEventListener("change", () => { dirty = true; });
+  const askClose = () => {
+    if (!isForm || !dirty){ close(); return; }
+    modal("닫을까요?", el("p", null, "쓰던 내용이 사라져요. 닫을까요?"), [{ label:"계속 쓰기", cls:"ghost" }, { label:"닫기", cls:"danger", fn:() => { close(); } }]);
+  };
+  bg._tryClose = askClose;
+  actions.forEach(a => { const b = el("button", "btn " + (a.cls || ""), esc(a.label)); b.onclick = () => { if (!a.fn && /^(취소|닫기)$/.test(a.label)){ askClose(); return; } if (a.fn && a.fn() === false) return; close(); }; act.append(b); });
   m.append(act); bg.append(m);
-  bg.addEventListener("pointerdown", e => { if (e.target === bg) close(); });
+  let down = null;
+  bg.addEventListener("pointerdown", e => { down = e.target === bg ? { x:e.clientX, y:e.clientY, t:Date.now() } : null; });
+  bg.addEventListener("pointerup", e => {
+    if (!down || e.target !== bg) { down = null; return; }
+    const moved = Math.abs(e.clientX - down.x) > 10 || Math.abs(e.clientY - down.y) > 10, long = Date.now() - down.t > 500;
+    down = null;
+    if (!moved && !long && !isForm) close();
+  });
+  bg.addEventListener("pointercancel", () => { down = null; });
   document.body.append(bg);
   const f = m.querySelector("input,textarea,select"); if (f) setTimeout(() => f.focus(), 50);
   return close;
@@ -2855,7 +2871,7 @@ function go(v, p = null){
 }
 function navOverlayClose(){
   const sel = [".lightbox",".modal-bg",".rd-sheet",".rd-pop",".tt-sheet"];
-  for (const s of sel){ const all = document.querySelectorAll(s); if (all.length){ all[all.length-1].remove(); return true; } }
+  for (const s of sel){ const all = document.querySelectorAll(s); if (all.length){ const top = all[all.length-1]; if (top._tryClose) top._tryClose(); else top.remove(); return true; } }
   return false;
 }
 function navInit(){
